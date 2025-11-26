@@ -1,0 +1,1048 @@
+\documentclass[10pt]{report}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[a4paper]{geometry}
+\usepackage{listings}
+\usepackage{placeins}
+\usepackage{siunitx}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows, matrix, decorations.pathreplacing}%fit
+\usepackage[lowercase]{theoremref}
+\usepackage{tikz-uml}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{verbatim}
+\usepackage{verbatimbox}
+\usepackage{xcolor, colortbl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{pdfpages}
+\usepackage{physics}
+\usepackage[titletoc,title]{appendix}
+\usepackage{booktabs}
+\usepackage{gensymb}
+\usepackage{cleveref}
+\usepackage{float}
+
+
+\captionsetup[subfigure]{subrefformat=simple,labelformat=simple}
+\renewcommand\thesubfigure{(\alph{subfigure})}
+
+%\urlstyle{same} % 09.09.2015, http://latex-community.org/forum/viewtopic.php?f=50&t=4191
+\bibliographystyle{ieeetr}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\todo}{\color{red}TODO\color{black}}
+
+\include{math}
+\include{sectioning}
+\include{myenvironment}
+
+\newtheorem{theorem}{Theorem} %13.05.2015, https://www.sharelatex.com/learn/Theorems_and_proofs#Proofs
+
+%\newcommand{\ref}[1] {Fig.\ \ref{#1}}
+\newcommand{\lstref}[1] {Lst.\ \ref{#1}}
+\newcommand{\tabref}[1] {Tab.\ \ref{#1}}
+\newcommand{\secref}[1] {Sec.\ \ref{#1}}
+\newcommand{\outref}[1] {Output \ref{#1}}
+\newcommand{\enumref}[1] {Appendix \ref{#1}}
+\newtheorem{mydef}{Definition}
+% \newcommand{\eqsref}[1] {Eq.\ \ref{#1}}
+
+\lstdefinestyle{MyLstDesign}{
+    basicstyle=\scriptsize\ttfamily,
+    captionpos=b,
+    showspaces=false,
+    showstringspaces=false,
+    breaklines=true,
+    frame=L,
+    xleftmargin=0.65cm,
+    numbers=left,
+    commentstyle=\itshape\color{red},
+    keywordstyle=\color{black!50!green}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% PAGESTYLE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \pagestyle{fancy}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% HEADER
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\pagestyle{fancy}
+\fancyhead{}
+\fancyhead[R]{\nouppercase{\leftmark}}
+\fancyhead[L]{ETH Zurich \& PSI Villigen}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% FOOTER
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\fancyfoot{} % clear everything
+\fancyfoot[R]{\thepage}
+\fancyfoot[L]{Jan Luca Binder}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% 06.09.2015, http://stackoverflow.com/questions/2709898/change-list-of-listings-text
+% \renewcommand{\lstlistingname}{List of Listings}
+\renewcommand{\lstlistlistingname}{List of Listings}
+\lstset{
+    language=C++, % No specific language for highlighting
+    basicstyle=\ttfamily\small, % Use a typewriter font, small size
+    breaklines=true,            % Allow lines to break
+    frame=single,               % Optional: add a frame
+    showstringspaces=false,     % Don't mark spaces in strings
+    showtabs=false,             % Don't mark tabs
+    captionpos=b,               % Caption at bottom (t for top)
+    escapeinside={(*@}{@*)},    % Allows LaTeX inside comments, if needed
+    xleftmargin=1em,            % Left margin (good for readability)
+    xrightmargin=1em,           % Right margin
+    aboveskip=1em,              % Space above listing
+    belowskip=1em,              % Space below listing
+}
+\lstset{language=C++,
+        keywordstyle=\color{blue}\ttfamily,
+        stringstyle=\color{red}\ttfamily,
+        commentstyle=\color{green}\ttfamily,
+        morecomment=[l][\color{magenta}]{\#}
+}
+% 12.09.2015, http://tex.stackexchange.com/questions/10159/grouping-the-list-of-listings-by-chapter
+\let\Chapter\chapter
+\def\chapter{\addtocontents{lol}{\protect\addvspace{10pt}}\Chapter}
+
+\begin{document}
+% Computation of higher order Space Charge Effects
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% TITLE PAGE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \title{Matched Distributions in Cyclotrons with Higher Order Moments of the Charge Distribution}
+% \author{Matthias Frey}
+% \maketitle
+\begin{titlepage}
+\title{
+    \begin{figure}
+    \includegraphics[scale=0.65]{pictures/ethlogo_full}
+    \hfill
+    \includegraphics[scale=0.4]{pictures/psi_logo_new}
+    \end{figure}\vspace*{-5cm}
+\begin{tikzpicture}
+        \draw[very thick] (0,0) -- (\textwidth,0) {};
+\end{tikzpicture}\FloatBarrier\parindent 0pt
+\bfseries {\huge \sc{Implementing Elements in the Object Oriented Parallel Accelerator Library}}
+\begin{tikzpicture}
+        \draw[very thick] (0,0) -- (\textwidth,0) {};
+\end{tikzpicture}}
+\author{
+        \textsc{{{\LARGE Semester End Report}}} \\[5pt]
+        \small in High Energy Physics  \\[5pt]
+        \small Department of Physics \\[5pt] \small ETH Zurich \vspace{0.4cm} \\[0.2in]
+        \\ \small written by \\[5pt]
+        %\small \sc{BSc ETH xxx} \\
+        \sc{Jan Luca Binder} \\ 
+        \vspace{1cm} \\
+        \small supervised by \\[5pt]
+        Dr.\ A.\ Adelmann\\
+		\vspace{0.5cm} \\
+        \small scientific advisers \\[5pt]
+        R.\ Ammann \\
+        \vspace{1.5cm} \\
+        \today
+}
+\date{}
+% \clearpage
+\maketitle
+\thispagestyle{empty}
+\end{titlepage}
+
+\setcounter{page}{0}  % set page number -> such that table of contents is first page
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ABSTRACT
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\begin{abstract}
+%\end{abstract}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% TABLE OF CONTENTS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\pagenumbering{roman}
+\tableofcontents
+
+
+% 27.08.2015, http://tex.stackexchange.com/questions/11579/captions-for-figures-in-listoffigures
+
+% 27.08.2015, https://www.sharelatex.com/learn/Lists_of_tables_and_figures
+\listoffigures 
+%\listoftables
+%\lstlistoflistings
+% 06.09.2015, http://tex.stackexchange.com/questions/165903/optional-caption-in-listings-for-listoflistings
+
+%\listofmyoutputs
+
+\newpage
+\pagenumbering{arabic}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Introduction}
+Particle accelerators play a crucial role in medical applications such as the treatment of cancerous cells and in various fields of physics research like particle physics. The design and construction of accelerators is extremely costly and technically complex. As a result numerical simulations are needed.
+
+Simulations that use the particle-in-cell (PIC) models, such as OPAL and OPALX, often need millions to billions of tracked particles, which are far beyond the capabilities of a conventional desktop computer.  Consequently, large-scale particle simulations are run on high-performance computing (HPC) systems, like ALPS or PSIs Merlin. 
+
+In the pursuit of ever-faster computing systems, heterogeneous computing architectures, which combine multicore CPUs with accelerators such as GPUs (graphics processing unit), cannot be avoided. Since the original OPAL \cite{OPAL} implementation was developed primarily for CPU-based clusters, it cannot be used effectively on newer systems where GPUs play a relevant role. To overcome this limitation, OPALX \cite{OPALX} is being developed as a modernized rewrite of OPAL. It leverages the Kokkos library \cite{Kokkos} to provide performance portability across CPUs and GPUs, while using modern C++ features.
+
+Since OPALX is still under development, many elements from the original OPAL have not yet been ported. The goal of this report is to provide a comprehensive overview of the implementation, as well as the physical principles underlying the solenoid and multipole element.
+
+\chapter{Methodology}
+OPAL and OPALX use the particle-in-cell method for their simulations. This consists of two solvers: a field solver solving Maxwell's equations to get the electromagnetic fields and a particle mover which integrates the Lorentz force equation. 
+
+Choosing the right particle integrator is crucial, as high accuracy and computational efficiency are needed for the simulation of millions of particles. Implicit schemes can offer high stability, but take longer to compute than explicit methods. 
+
+In OPAL and OPALX, the Boris pusher is used to solve the relativistic equation of motion. The Boris scheme is widely used due to its symplectic nature, which guarantees a constant phase-space-volume and a conservation of energy. As a result, it provides high stability over long simulation times.
+
+\section{PIC method} \label{sec:pic}
+Even though this report mostly covers the particle solver, a short overview of the PIC method is still beneficial. In general, the PIC can be described as a loop with the following steps:
+\begin{enumerate}
+    \item \textbf{Gather}: Interpolate the fields to the local position of the particles
+    \item \textbf{Boris algorithm}: Apply the Boris pusher
+    \begin{enumerate}
+        \item \textbf{Momentum kick}: Using the fields, calculate the new momentum.
+        \item \textbf{Position push}: Apply the momentum to the position of each particle.
+    \end{enumerate}
+    \item \textbf{Scatter}: From the particles, calculate the new field charges at the grid points
+    \item \textbf{Field solve}: Solve the Maxwell equations to update the electromagnetic fields on the grid
+\end{enumerate}
+
+\section{Boris pusher}
+We start with the equation of motion for relativistic particles in a general $\mathbf{E}$- and $\mathbf{B}$-field \cite{Birdsall_Langdon_2004}:
+\begin{equation}
+    \frac{\mathrm{d}\mathbf{u}}{\mathrm{d}t} = \frac{q}{m} \left[ \mathbf{E} + \mathbf{u} \times  \frac{\mathbf{B}}{\gamma } \right] \text{ and } \frac{\mathrm{d}\mathbf{x}}{\mathrm{d}t} \gamma= \mathbf{u} \,.
+\end{equation}
+To derive the Boris pusher, we start by inserting the center difference finite method:
+\begin{equation}
+    \frac{\mathbf{u}_{t + \Delta t/2} - \mathbf{u}_{t - \Delta t/2}}{\Delta t} = \frac{q}{m} \left[ \mathbf{E} +  \frac{\mathbf{u}_{t + \Delta t/2} - \mathbf{u}_{t - \Delta t/2}}{2\gamma } \times \mathbf{B} \right]\,.
+\end{equation}
+Next, we subtract the drift velocity and separate the electric and magnetic forces. This leads to the following equation:
+\begin{equation}
+    \frac{\mathbf{u}^+ - \mathbf{u}^-}{\Delta t} = \frac{q}{2 \gamma m  }(\mathbf{u}^+ + \mathbf{u}^-) \times \mathbf{B}
+\end{equation}
+where
+\begin{align}
+    \mathbf{u}_{t - \Delta t/2} &= \mathbf{u}^- - \frac{q \mathbf{E}}{m} \frac{\Delta t}{2} \\
+    \mathbf{u}_{t + \Delta t/2} &= \mathbf{u}^+ + \frac{q \mathbf{E}}{m} \frac{\Delta t}{2} \,.
+\end{align}
+The $\mathbf{v } \times \mathbf{B}$ rotation can be calculated by defining the following vectors
+\begin{align}
+    t &= \frac{q \mathbf{B}}{ \gamma m} \frac{\Delta t}{2} \\
+    s &= \frac{2 \mathbf{t}}{1 + \mathbf{t}^2}\,.
+\end{align}
+The momentum is then calculated in two steps
+\begin{align}
+    \mathbf{u}' &= \mathbf{u}^- + \mathbf{u}^- \times t\\
+    \mathbf{u}^+ &= \mathbf{u} ^- + \mathbf{u}' \times s\,.
+\end{align}
+The Boris kick scheme can now be seen:
+\begin{enumerate}
+    \item \textbf{Half step E}: First, apply half of the electric impulse
+    \item \textbf{Full step B}: Calculate the rotation of the magnetic field
+    \item \textbf{Half step E}: Apply half of the electric impulse
+\end{enumerate}
+In the implementation a scaled velocity $\mathbf{P}=\frac{\mathbf{u}}{c}$ and energy $W=mc^2$ instead of mass is used. The half steps $\mathbf{E}$ is rewritten as follows
+\begin{align}
+    \mathbf{u}' &= \mathbf{u} + \frac{q \mathbf{E}}{m} \frac{\Delta t}{2}\\
+    \mathbf{P}' &= \mathbf{P} +  \frac{1}{c} \frac{q \mathbf{E} c^2}{W} \frac{\Delta t}{2}=P+\frac{\Delta t q c}{2W} \mathbf{E}
+\end{align}
+and the full step $\mathbf{B}$ is rewritten as
+\begin{align}
+    t &= \frac{q \mathbf{B}}{ \gamma m} \frac{\Delta t}{2} \\
+      &= c^2\frac{q \mathbf{B}}{\gamma W} \frac{\Delta t}{2}\,.
+\end{align}
+This is implemented in \code{/src/Steppers/BorisPusher.h}. 
+\begin{lstlisting}[label={lst:boris_kick}, caption={The kick as described in the Boris algorithm}]
+KOKKOS_INLINE_FUNCTION void BorisPusher::kick(
+    const Vector_t<double, 3>& /*R*/, Vector_t<double, 3>& P, const Vector_t<double, 3>& Ef,
+    const Vector_t<double, 3>& Bf, const double& dt, const double& mass,
+    const double& charge) const {
+
+    // Half step E
+    P += 0.5 * dt * charge * Physics::c / mass * Ef;
+
+    // Full step B
+    double gamma                = Kokkos::sqrt(1.0 + dot(P, P));
+    Vector_t<double, 3> const t = 0.5 * dt * charge * Physics::c * Physics::c / (gamma * mass) * Bf;
+    Vector_t<double, 3> const w = P + cross(P, t);
+    Vector_t<double, 3> const s = 2.0 / (1.0 + dot(t, t)) * t;
+    P += cross(w, s);
+
+    // Half step E
+    P += 0.5 * dt * charge * Physics::c / mass * Ef;
+}
+\end{lstlisting}
+After calculating the next step of the momentum, we can calculate the next step of the position. For this we just calculate
+\begin{equation}
+    \mathbf{R}_{n+1} = \mathbf{R}_n + \mathbf{v}\Delta t \,.
+\end{equation}
+Using relativity we insert $\mathbf{v} = \frac{\mathbf{P}}{\gamma m}$
+\begin{equation}
+    \mathbf{R}_{n+1} = \mathbf{R}_n + \frac{\Delta t \mathbf{P}}{\gamma}\,.
+\end{equation}
+This is implemented in the following way in \code{}
+\begin{lstlisting}[label={lst:boris_push}, caption={The push as described in the Boris algorithm}]
+KOKKOS_INLINE_FUNCTION void BorisPusher::push(
+    Vector_t<double, 3>& R, const Vector_t<double, 3>& P, const double& /* dt */) const {
+    R += 0.5 * P / Kokkos::sqrt(1.0 + dot(P));
+}
+\end{lstlisting}
+Note that in this case $\Delta t$ is missing. This is due to the fact that this function should only be called when unitless positions is turned on.
+\section{Drift}
+The drift element represents a region of perfect vacuum. This results in trivial particle dynamics, since per definition, no forces are acting on the particle. Consequently, the \code{Drift} class does not implement its own \code{apply} function. Instead, the inherited function located in \code{/src/AbsBeamline/Solenoid/Component.cpp} is used, which just returns false if the element is not inside of the element and true otherwise.:
+\begin{lstlisting}
+bool Component::apply(
+    const Vector_t<double, 3>& R, const Vector_t<double, 3>& /*P*/, const double& /*t*/, Vector_t<double, 3>& /*E*/, Vector_t<double, 3>& /*B*/) {
+
+    // Check if the particle is inside the element
+    if (R(2) >= 0.0 && R(2) < getElementLength()) {
+        if (!isInsideTransverse(R))
+            return true;
+    }
+    return false;
+}
+
+\end{lstlisting}
+\section{Solenoid}
+A wire wound into a helical coil is called a solenoid. When its length is substantially greater than its diameter, it forms a near perfect uniform magnetic field. We can calculate it by using Ampère's law \cite{wiki_soleniod}:
+\begin{equation}
+    \oint_C \mathbf{B}\cdot \mathrm{d}\mathbf{\ell} = \mu_0 \iint_S \mathbf{J}\cdot\mathrm{d}\mathbf{S} = \mu_0 I_\mathrm{enc}\,.
+\end{equation}
+Applying this law correctly as seen in \autoref{fig:ampere} results the following:
+\begin{equation}
+    |\mathbf{B}|l=\mu_0 N I 
+\end{equation}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Solenoid_and_Ampere_Law.png}
+    \caption{\href{https://commons.wikimedia.org/w/index.php?title=File:Solenoid_and_Ampere_Law_-_2.png&oldid=732631663}{Application of Amperes law on a solenoid made by Goodphy}}
+    \label{fig:ampere}
+\end{figure}
+where $l$ is the length of the solenoid, $N$ is the number of enclosed loops, and $I$ is the current. We can then rewrite it to retrieve the magnetic field:
+\begin{equation}
+    |\mathbf{B}| = \mu_0 \frac{N I }{l}\,.
+\end{equation}
+In OPALX and OPAL, the analytical field of an ideal solenoid is not calculated. Instead, it is expected that a field map is supplied. The solenoid applies the interpolated magnetic field from the field map. This is implemented in \code{/src/AbsBeamline/Solenoid.cpp}
+\begin{lstlisting}   
+bool Solenoid::apply(
+    const Vector_t<double, 3>& R, const Vector_t<double, 3>& /*P*/, const double& /*t*/,
+    Vector_t<double, 3>& /*E*/, Vector_t<double, 3>& B) {
+    if (R(2) >= startField_m && R(2) < startField_m + getElementLength()) {
+        Vector_t<double, 3> tmpE(0.0, 0.0, 0.0), tmpB(0.0, 0.0, 0.0);
+
+        const bool outOfBounds = fieldmap_m->getFieldstrength(R, tmpE, tmpB);
+        if (outOfBounds) {
+            return getFlagDeleteOnTransverseExit();
+        }
+
+        B += (scale_m + scaleError_m) * tmpB;
+    }
+
+    return false;
+}
+\end{lstlisting}
+\section{Multipole Magnet}
+General magnetic field can be expressed using the multipole expansion.\cite{wiki_multipole}:
+\begin{enumerate}
+    \item Dipole ($n=1$): Creates a constant, uniform magnetic field. Can be used to bend the trajectory of a beam
+    \item Quadrupole ($n=2$): Used for focusing and defocusing particle beams.
+    \item Sextupole ($n=3$): Non-linear correction to the quadrupole.
+\end{enumerate}
+For a general two-dimensional multipole field, where we consider $B_z=0$, we can write the magnetic field as
+\begin{equation}
+    B_y+ iB_x = \sum_{n=1}^\infty C_n (x+iy)^{n-1}
+\end{equation}
+where $\mathbf{B}=(B_x, B_y,0)$ is the magnetic field, $\mathbf{r}=(x,y,0)$ is the position and $C_n$ is a complex constant. For a pure multipole field, $C_n \neq 0$ only for that value of $n$ \cite{multipole}.
+
+\section{FODO Cell}
+A FODO cell is an arrangement consisting of a focusing quadrupole and a defocusing quadrupole, separated by drift spaces \cite{Holzer2014}. A schematic of the FODO cell can be seen in \autoref{fig:FODO}.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{fodo schematic.png}
+    \caption{Schematic of a FODO cell}
+    \label{fig:FODO}
+\end{figure}
+Before we simulate an arrangement of FODO cells, we first need to find a stability condition.
+For this we write the elements as matrices in the following way
+\begin{enumerate}
+    \item Focusing quadrupole:
+        \begin{equation}
+        M_\mathrm{QF} = 
+            \begin{pmatrix}
+                \cos(s\sqrt{K}) & \frac{1}{\sqrt{K}} \sin(s\sqrt{K})\\
+                -\sqrt{K}\sin(s\sqrt{K}) & \cos(s\sqrt{K})
+            \end{pmatrix}
+        \end{equation}
+    \item  Defocus quadrupole:
+        \begin{equation}
+        M_\mathrm{QD} = 
+            \begin{pmatrix}
+                \cosh(s\sqrt{K}) & \frac{1}{\sqrt{K}} \sinh(s\sqrt{K})\\
+                \sqrt{K}\sinh(s\sqrt{K}) & \cosh(s\sqrt{K})
+            \end{pmatrix}
+        \end{equation}
+    \item  Drift space:
+        \begin{equation}
+        M_\mathrm{drift} = 
+            \begin{pmatrix}
+                1 & l\\
+                0 & 1
+            \end{pmatrix}
+        \end{equation}
+\end{enumerate}
+where $K$ is the focus parameter, $l$ is the length of the drift space, and $s$ is the length of the quadrupole.
+
+The transfer matrix $M$ can then be calculated by multiplying the above matrices in the correct order. In this report, we construct the FODO cell in the following order:
+\begin{enumerate}
+    \item Focusing quadrupole
+    \item Drift space
+    \item Defocusing quadrupole
+    \item Drift space
+\end{enumerate}
+This results in the following expression:
+\begin{equation}
+    M =   M_\mathrm{drift} \cdot M_\mathrm{QD} \cdot M_\mathrm{drift} \cdot M_\mathrm{QF}\,.
+\end{equation}
+The FODO cell is in a stable configuration if the following condition holds \cite{Holzer2014}:
+$$
+    |\mathrm{Tr}(M)|<2
+$$
+Using the thin lens approximation, we can rewrite this condition as
+$$
+    f> \frac{L_\mathrm{cell}}{4}
+$$
+where $f$ is the focal length and $L_\mathrm{cell}$ is the total length of the FODO cell. The focal length of a quadrupole is given by
+$$
+    f= \frac{1}{k l_q} = \frac{B\cdot\rho}{g l_q} 
+$$
+where $B\rho$ is the beam rigidity, $g$ is the quadrupole gradient given in $\mathrm{Tm^{-1}}$ and $l_q$ is the length of the quadrupole.
+
+Using $B\rho = p/q$ we get our final expression for the stability condition
+$$
+    \frac{p}{q } \frac{1}{g l_q}> \frac{L_\mathrm{cell}}{4}\,.
+$$
+
+Another important parameter is the beta function, which can be calculated in the following way:
+$$
+    \beta = \frac{\sigma^2}{\varepsilon} 
+$$
+where $\sigma$ is the beam envelope and $\varepsilon$ is the emittance.
+
+\chapter{Implementation}
+\section{Parallel Tracker}
+The parallel tracker, located in \code{/src/Algorithms/ParallelTracker.cpp}, manages the core loop of the simulation. The simulation is started by invoking the \code{ParallelTracker::execute} function. 
+
+On a high level, the \code{ParallelTracker::execute} function does the following:
+\begin{enumerate}
+    \item \textbf{Initialization}: This includes activating the beam line, calculating variables, running the orbitthreader and more.
+    \item \textbf{Simulation}: For all times steps, it does the following:
+    \begin{enumerate}
+        \item Time Integration Part 1: Runs the Push part of the Boris algorithm. This is implemented in the simulation loop by calling
+        \begin{lstlisting}
+timeIntegration1(pusher);
+        \end{lstlisting}
+        where the function intern calls the function that we derived in \autoref{lst:boris_push}
+        \item Field computation: Computes the space charge of the particles\footnote{At the time of writing this report, there is no space charge solver in OPALX} and computes the field of the component for all particles contained in it. The fields are stored locally for each particle. This is implemented by calling the following functions:
+        \begin{lstlisting}
+// Resets the local E and B field to 0
+resetFields();
+
+// Ccalculates the field generted by the particles 
+computeSpaceChargeFields(step);
+
+/***/
+
+// Computes the field generated by the elements in the beamline
+computeExternalFields(oth); 
+        \end{lstlisting}
+        \item Time Integration Part 2: Run the Kick and Push part of the Boris algorithm as described in \autoref{lst:boris_kick} and \autoref{lst:boris_push}. The ParallelTracker calls the following function:
+        \begin{lstlisting}
+timeIntegration2(pusher);
+        \end{lstlisting}
+        \item Update the Reference Particle: Calculates the external fields of the reference particle and applies directly the Boris-Push and Kick
+        \begin{lstlisting}
+if (itsBunch_m->getT() > 0.0 || itsBunch_m->getdT() < 0.0) {
+    updateReference(pusher);
+}
+        \end{lstlisting}
+        \item Dump data: Optionally export particle position and beam data. This is done the following way
+        \begin{lstlisting}
+// Calculate if statistic should be dumped
+bool const psDump =
+    ((itsBunch_m->getGlobalTrackStep() % Options::psDumpFreq) + 1
+     == Options::psDumpFreq);
+bool const statDump =
+    ((itsBunch_m->getGlobalTrackStep() % Options::statDumpFreq) + 1
+     == Options::statDumpFreq);
+
+// Dump statistics
+dumpStats(step, psDump, statDump);
+        \end{lstlisting}
+    \end{enumerate}
+    \item \textbf{Clean Up}: Deactivates the beam line and dumps the final results.
+\end{enumerate} 
+
+
+
+The time integration doesn't follow the same Boris Pusher steps as described in \autoref{sec:pic}. Instead, it uses a slightly modified one:
+\begin{enumerate}
+    \item \textbf{Half-Push}: First, apply half of the momentum to the position of each particle.
+    \item \textbf{Gather}: Interpolate the fields using the given particle position to calculate the local fields.
+    \item \textbf{Kick}: Using the fields, calculate the new momentum.
+    \item \textbf{Half-Push}: Apply half of the momentum to all particles.
+\end{enumerate}
+
+In \code{ParallelTracker::computeExternalFields} the interaction between the parallel tracker and the elements is handled. The function iterates over all beam line elements. For each element, it launches a Kokkos loop that calculates the electromagnetic field for all particle positions. After the loop, the fields are summed up and stored in a variable for each particle so it can later be used for the Boris algorithm.
+\begin{lstlisting}
+// Get the iterators for the beam line elements
+IndexMap::value_t::const_iterator it        = elements.begin();
+const IndexMap::value_t::const_iterator end = elements.end();
+
+// Iterate over all elements
+for (; it != end; ++it) {
+
+    /***/
+
+    // Kokkos loop over all particles
+    Kokkos::parallel_for("computeExternalField", ippl::getRangePolicy(Rview),
+         [=,this] (const int i) {
+        /***/
+        Vector_t<double, 3> localE(0.0), localB(0.0);
+        
+        // Calculate the field at the particle position if the particles is in the element
+        // If the particle is inside the element the field is added to localE and localB and the function returns false
+        // If not the function return true
+        if ((*it)->apply(i, itsBunch_m->getT() + 0.5 * dt, localE, localB)) {
+            Rview(i)   = localToRefCSTrafo.transformTo(Rview(i));
+            Pview(i)   = localToRefCSTrafo.rotateTo(Pview(i));
+            locPartOutOfBounds() = true;
+        } else { 
+            Rview(i) = localToRefCSTrafo.transformTo(Rview(i));
+            Pview(i) = localToRefCSTrafo.rotateTo(Pview(i));
+            Eview(i) += localToRefCSTrafo.rotateTo(localE);
+            Bview(i) += localToRefCSTrafo.rotateTo(localB);
+        }
+    });  
+}
+\end{lstlisting}
+The ParallelTracker is invoked when a user specifies the \code{RUN} command in the input file. The parser will then create the particle distribution, create the ParallelTracker class with the given parameters, and run it by calling \code{execute}. A simple schematic can be seen in \autoref{fig:paralletracker}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Paralleltracker.pdf}
+    \caption{Schematic of the ParallelTracker structure}
+    \label{fig:paralletracker}
+\end{figure}
+
+
+\section{Elements}
+Elements in OPALX are the parts that make up an accelerator. They can be placed arbitrarily at any point and be stretched to any dimension. 
+
+At the time of writing this report, only three elements have been implemented, as can be seen in \autoref{tab:elements} below:
+\begin{table}[H]
+    \centering
+    \begin{tabular}{c|c}
+        Element Name & Use case \\
+        \hline
+        Drift &  Vacuum/Empty space \\
+        Solenoid & Particles are affected by an external magnetic field defined by a custom fieldmap \\
+        Multipole & Control beam magnetically using monopoles, dipoles ...
+    \end{tabular}
+    \caption{Table showing currently implemented elements in OPALX}
+    \label{tab:elements}
+\end{table}
+
+Although this section will use the solenoid for all examples, this concept extends to all other elements. In \autoref{fig:structure} the basic structure of an element can be seen:
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Solenoid.pdf}
+    \caption{Part of the structure that elements need to be implemented}
+    \label{fig:structure}
+\end{figure}
+
+Elements are defined in three different files.
+\begin{itemize}
+    \item \textbf{OpalSolenoid}: In the OpalSolenoid file, we define the attributes of the element that can be passed in using an input file. For example, we define that a solenoid can have a field map by allowing a string (which contains the file path) to be passed in using the argument \code{FMAPFN}. In the constructor of the OpalSolenoid we add:
+    \begin{center}
+        \code{itsAttr[FMAPFN] = Attributes::makeString
+                      ("FMAPFN", "Solenoid field map filename ");}
+    \end{center}
+    In addition, the OpalSolenoid sets the pointer of the underlying element pointer to the corresponding SolenoidRep class, which is later used to call the Solenoid class.
+    \item \textbf{SolenoidRep}: This class represents a solenoid. It also contains primitives like the geometry or magnetic field.
+    \item \textbf{Solenoid}: In this file the actual calculations are done. Using the current position, momentum, and surrounding E and B field of each particle, the ParallelTracker calls the member function \code{apply} which then calculates the new E- and B-field components.
+    
+\end{itemize}
+
+\subsection{Adding new elements}
+To add new elements, one has to do the following:
+\begin{enumerate}
+    \item Add a \code{NewElement.cpp} and \code{NewElement.h} file in the subfolder \code{src/AbsBeamline}. Inside the \code{NewElement.h} file, you can define the NewElement class, which should publicly inherit from the \code{Component} class. The \code{NewElement.cpp} file can be used to implement the class.
+    \item Next, add a \code{NewElementRep.cpp} and \code{NewElementRep.h} files to the subfolder \code{src/BeamlineCore}. The NewElementRep class should then inherit publicly from the NewElement class from the previous step.
+    \item Add a \code{OpalNewElement.cpp} and \code{OpalNewElement.h} file in the directory \code{src/Elements}. Note that the OpalNewElement class should inherit from the OpalElement class. Lastly, add an enum to the beginning of the class where you define the attributes of the element.
+    \item The name of the element can now be added to the file \code{ElementBase.cpp/ElementBase.h}.
+    \item When everything is added correctly, you can add the NewElement to the \code{Configure.cpp} file.
+\end{enumerate}
+Since many elements are already copied from the old OPAL, one can often skip steps 1-4. A schematic folder schematic can be seen below
+\begin{lstlisting}
+src/
+|-- AbsBeamline/
+|   |-- ElementBase.h
+|   |-- ElementBase.cpp
+|   |-- NewElement.h
+|   `-- NewElement.cpp
+|-- BeamlineCore/
+|   |-- NewElementRep.h
+|   `-- NewElementRep.cpp
+|-- Elements/
+|   |-- OpalNewElement.h
+|   `-- OpalNewElement.cpp
+`-- OpalConfigure/
+    `-- Configure.cpp
+\end{lstlisting}
+
+
+\section{Tests}
+After implementing all fixes, we need to compare the solutions from OPAL and OPALX. To achieve said goal, multiple tests have been written in Python.
+
+\subsection{Direct OPALX \& OPAL comparison}
+First, the solution from OPALX must be compared with the solutions of OPAL. 
+
+This includes creating a valid reference solution in OPAL by using enough steps, small time steps, and a high number of particles. After which we can compare this with solutions generated by OPALX. Since we are not only interested if the solution produced by OPALX works in a single threaded environment, we also want to compare it using at least more than one thread. In this case, we used 16 threads on a single node.
+
+To assist the test, a Python script located in \code{tests/opalx\_opal\_test} was created which automates the following:
+\begin{itemize}
+    \item Creates slurm scripts for running OPALX both in a single- and a multithread configuration, generating as many scripts as specified by the number of runs to average over.
+    \item Runs all slurm scripts and awaits further execution until the scripts are done running.
+    \item Compares the data and created plots.
+\end{itemize}
+This script is customizable, being able to take in custom reference solutions, parameters for plotting, and custom scripts. The following parameters can be changed:
+\begin{itemize}
+    \item In \code{test.py}: 
+        \begin{itemize}
+            \item \code{OPALX\_EXECUTABLE\_FILE}: Change this to the path of the CPU compiled OPALX executable.
+            \item \code{OPALX\_GPU\_EXECUTABLE\_FILE }: Change this to the path of the GPU compiled OPALX executable.
+            \item \code{AMOUNT\_THREADS}: Change this to the number of threads that should be used in the multithreaded run.
+            \item \code{parameters}: Here, you can add the parameters that will be used for each single and multithreaded tests. It is a map with the following configuration:
+            \begin{verbatim}
+<name of run>: {
+    "ammount": <num particles>
+    "avg": <amount of opalx-runs to average over>
+    "ref": <path to reference solution>
+}
+            \end{verbatim}
+            Adding multiple runs is supported.
+            \begin{itemize}
+                \item Name of run: This is the name of the test. This is only used as an identifier for the produced plots and input files.
+                \item amount: The number of particles that is specified in the input file.
+                \item avg: Set this to the number of runs over which the results should be averaged. For example, setting this to 3 will run the single threaded case and multithreaded case both 3 times and then average it.
+                \item ref: A file path to the reference previously generated in OPAL.
+            \end{itemize}
+            \item \code{plotting\_cols}: Specify which columns should be plotted at the end of the test.
+        \end{itemize}
+    \item In \code{template.py}:
+        \begin{itemize}
+            \item \code{get\_opalx\_string}: This function should return a string which is used for the input file for all runs in OPALX.
+            \item \code{get\_slurm\_string}: This returns a string of the slurm script that is used with the \code{sbatch} command. Change this if another configuration is needed.
+        \end{itemize}
+\end{itemize}
+Running \code{clean.sh} will remove all plotted images, input files, and stat files.
+\subsection{OPALX Speed up}
+After verifying the validity of the solutions, we can test if the ParallelTracker scales with additional threads. 
+
+The testing methodology uses a single template input file with a high particle count and many steps. Multiple Slurm scripts are generated with thread counts that are powers of two. Each script runs OPALX with the same input file; afterward, the end times are compared and plotted. If the requested threads exceed a single node’s capacity, the job spans additional nodes so the total thread count matches the request.
+
+For this two Python scripts located in \code{tests/multithread\_test} were created which will automate the following:
+\begin{itemize}
+    \item \code{generate.py}: This script will generate the Slurm scripts and submit them.
+    \item \code{test.py}: This will extract the times from the .stat files and plot them. Run it after the jobs finished running.
+\end{itemize}
+Again, these scripts can be customized:
+\begin{itemize}
+    \item \code{template.in}: This is the template input file that will be used for all node and thread configurations. 
+    \item \code{generate.py}: 
+    \begin{itemize}
+        \item \code{ROOT\_FOLDER}: This specifies the name where slurm scripts are run from.
+        \item \code{SLURM\_FILE\_NAME}: The file name of the slurm script.
+        \item \code{INPUT\_FILE}: The file name of the input file, which is used for all OPALX configurations.
+        \item \code{OPALX\_EXECUTABLE\_FILE}: The file path of the OPALX executable.
+        \item \code{def get\_slurm\_string}: Change this if you want to use another slurm script.
+        \item \code{parameters}: An array of tuples configuring nodes and threads, ordered as \code{[nodes, threads]}. Append more pairs to describe other configurations.
+    \end{itemize}
+    \item \code{test.py}: 
+        \item \code{ROOT\_FOLDER}: The folder containing timing.dat files. Should be the same as the \code{ROOT\_FOLDER} from \code{generate.py}.
+        \item \code{time\_col}: Specify here which columns should be plotted.
+\end{itemize}
+
+\chapter{Results}
+For all tests, we used the OPAL version 2024.1.0. The command to load the required modules can be found at \autoref{lst:opal_test}.
+
+To compile OPALX on CPU or GPU, the modules from \href{https://hpce.pages.psi.ch/merlin7/opal-x.html}{Melin 7 documentation} were used. They can also be found at \autoref{lst:opalx_test}. 
+For compilation on CPU, the following cmake command was used
+\begin{verbatim}
+    cmake .. \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_CXX_STANDARD=20 \
+    -DIPPL_ENABLE_FFT=ON \
+    -DIPPL_ENABLE_TESTS=ON \
+    -DIPPL_ENABLE_SOLVERS=ON \
+    -DIPPL_PLATFORMS="OPENMP"
+\end{verbatim}
+
+while for the compilation on the A100 GPUs the following was used instead
+\begin{verbatim}
+    cmake .. \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DKokkos_ARCH_AMPERE80=ON \
+    -DCMAKE_CXX_STANDARD=20 \
+    -DIPPL_ENABLE_FFT=ON \
+    -DIPPL_ENABLE_TESTS=ON \
+    -DIPPL_USE_ALTERNATIVE_VARIANT=ON \
+    -DIPPL_ENABLE_SOLVERS=ON \
+    -DIPPL_PLATFORMS="CUDA"
+\end{verbatim}
+\section{Comparison between OPALX \& OPAL}
+In the OPAL simulation, we tracked $10^7$ particles over 100 time steps with a time step size of $\Delta  t = 0.1$ ns. An exemplary input file can be found at \autoref{lst:ref_opal}
+
+We then ran OPALX 10 times with $10^6$ particles on one thread and on 16 threads and averaged it. The generated input file can be found at \autoref{lst:ref_opalx}.
+
+\subsection{Emittance}
+
+The plots \autoref{fig:emit_x}, \autoref{fig:emit_y} and \autoref{fig:emit_s} show the emittance of the particle beam in the x, y and z direction. 
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{solenoid/emit_x.png}
+    \caption{The left plot shows the raw data of the emit\_x column from the OPALX single and multithread simulation and the reference solution from OPAL. The right plot shows the absolute error at each step compared to the OPAL reference simulation.}
+    \label{fig:emit_x}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{solenoid/emit_y.png}
+    \caption{The left plot shows the raw data of the emit\_y column from the OPALX single and multithread simulation and the reference solution from OPAL. The right plot shows the absolute error at each step compared to the OPAL reference simulation.}
+    \label{fig:emit_y}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{solenoid/emit_s.png}
+    \caption{The left plot shows the raw data of the emit\_s column from the OPALX single and multithread simulation and the reference solution from OPAL. The right plot shows the absolute error at each step compared to the OPAL reference simulation.}
+    \label{fig:emit_s}
+\end{figure}
+
+Note that for all plots, both OPALX solutions follow the reference solution closely. The maximal relative and absolute error are:
+\begin{table}[H]
+    \centering
+    \begin{tabular}{c|c|c|c}
+        \textbf{Column} & \textbf{Step} & \textbf{Maximal absolute error} & \textbf{Maximal relative error} \\
+        \hline
+        \code{emit\_x} & 10 & 7.218393e-07 & 2.44\%  \\
+        \hline
+        \code{emit\_y} & 1 & 7.228417e-07 & 2.44\%  \\
+        \hline
+        \code{emit\_s} & 1 &  2.209938e-08 & 5.84\%  \\
+    \end{tabular}
+    \caption{Maximal relative and absolute error for single threaded run}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{c|c|c|c}
+        \textbf{Column} & \textbf{Step} & \textbf{Maximal absolute error} & \textbf{Maximal relative error} \\
+        \hline
+        \code{emit\_x} & 0 & 7.254886e-07 & 2.45\%  \\
+        \hline
+        \code{emit\_y} & 0 & 7.262642e-07 & 2.45\%  \\
+        \hline
+        \code{emit\_s} & 1 &   2.164789e-08& 5.81\%  \\
+    \end{tabular}
+    \caption{Maximal relative and absolute error for multithreaded run}
+\end{table}
+
+In addition to closely following the reference, the maximal relative errors are all in a manageable regime. For the x and y component, the maximal relative error is lower than $2.5\%$ and for the z component lower than $6\%$. Furthermore, the solutions converge to a lower error. This can be seen in table \autoref{tab:mult_sing_error_emit}
+\begin{table}[H]
+    \centering
+    \begin{tabular}{c|c|c||c|c}
+         & \multicolumn{2}{c||}{Multithreaded} & \multicolumn{2}{c}{Singlethreaded} \\
+        \cline{2-5}
+        Column & Abs. Error & Rel. Error & Abs. Error & Rel. Error \\
+        \hline
+        \code{emit\_x} & 2.095236e-08 & 2.24\% & 2.157646e-08 & 2.30\% \\
+        \code{emit\_y} & 2.265779e-08 & 2.42\% & 2.263499e-08 & 2.42\% \\
+        \code{emit\_s} & 1.293582e-08 & 5.72\% & 1.300392e-08 & 5.75\% \\
+    \end{tabular}
+    \caption{Comparison of errors between multithreaded and singlethreaded at step 100}
+    \label{tab:mult_sing_error_emit}
+\end{table}
+In general, the maximal relative error stays below $6\%$ and the error converges. The reason for these errors could be explained by the differing random number generator and seed, leading to a different particle distribution. 
+
+\subsection{Root Mean Square in Position and Momentum}
+The plots for the root-mean-square (rms) of the position (x, y, z) and momentum (px, py, pz) can be found in \autoref{fig:rms_x}, \autoref{fig:rms_y}, \autoref{fig:rms_s} and \autoref{fig:rms_px}, \autoref{fig:rms_py}, \autoref{fig:rms_ps}.
+We can again see that both OPALX solutions follow the trend of the OPAL solution closely. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\linewidth]{solenoid/rms_x.png}
+    \caption{The left plot shows the raw data of the rms\_x column from the OPALX single and multithread simulation and the reference solution from OPAL. The right plot shows the absolute error at each step compared to the OPAL reference simulation.}
+    \label{fig:rms_x}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{solenoid/rms_y.png}
+    \caption{The left plot shows the raw data of the rms\_y column from the OPALX single and multithread simulation and the reference solution from OPAL. The right plot shows the absolute error at each step compared to the OPAL reference simulation.}
+    \label{fig:rms_y}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{solenoid/rms_s.png}
+    \caption{The left plot shows the raw data of the rms\_s column from the OPALX single and multithread simulation and the reference solution from OPAL. The right plot shows the absolute error at each step compared to the OPAL reference simulation.}
+    \label{fig:rms_s}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{solenoid/rms_px.png}
+    \caption{The left plot shows the raw data of the rms\_px column from the OPALX single and multithread simulation and the reference solution from OPAL. The right plot shows the absolute error at each step compared to the OPAL reference simulation.}
+    \label{fig:rms_px}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{solenoid/rms_py.png}
+    \caption{The left plot shows the raw data of the rms\_py column from the OPALX single and multithread simulation and the reference solution from OPAL. The right plot shows the absolute error at each step compared to the OPAL reference simulation.}
+    \label{fig:rms_py}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{solenoid/rms_ps.png}
+    \caption{The left plot shows the raw data of the rms\_ps column from the OPALX single and multithread simulation and the reference solution from OPAL. The right plot shows the absolute error at each step compared to the OPAL reference simulation.}
+    \label{fig:rms_ps}
+\end{figure}
+
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{c|c|c|c||c|c|c}
+         & \multicolumn{3}{c||}{Multithreaded} & \multicolumn{3}{c}{Singlethreaded} \\
+        \cline{2-7}
+        Column & Step & Abs. Error & Rel. Error & Step & Abs. Error & Rel. Error \\
+        \hline
+        \code{rms\_x} &  0  &2.710516e-04 & 1.23\% &  0 &2.800591e-04 & 1.26\% \\
+        \code{rms\_y} &  98 &2.966834e-04 & 1.23\% &  6 &3.121469e-04 & 1.29\% \\
+        \code{rms\_s} &  99 &2.669926e-06  & 0.26\% & 99 & 2.981010e-06 & 0.29\% \\
+        \hline
+        \code{rms\_px} & 3  &3.855321e-04 & 1.23\% &   2& 4.128568e-04 & 1.29\% \\
+        \code{rms\_py} & 0  &4.049621e-04 & 1.24\% &   5&3.988256e-04 & 1.29\% \\
+        \code{rms\_ps} & 4  &2.217473e-05 & 5.95\% &   6&2.243339e-05& 6.02\% \\
+    \end{tabular}
+    \caption{Maximal absolute and relative errors for both multi and single threaded solutions.}
+    \label{tab:mult_sing_error_emit}
+\end{table}
+
+The relative errors of the position and momentum components in $x$ and $y$ remain below $1.3\%$, while the position $z$ component shows an even smaller relative error of around $0.3\%$. In contrast, the maximum relative error of the root-mean-square z-momentum reaches roughly $6\%$  
+
+Overall, the solutions agree very well with those of OPAL, except for the z-momentum. 
+
+The discrepancy can again be explained by the differing particle distribution function.
+\section{OPALX Speed-up}
+Using the input file \autoref{lst:time_templat}, we ran the simulation starting with a single thread and scaling up to 256 OpenMP threads. The extracted times can be seen in \autoref{fig:time1} and \autoref{fig:time2}.
+
+\begin{figure}[H]
+\centering
+
+\begin{minipage}{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{times.png}
+    \caption{Runtime per OpenMP thread (1–64 threads). Tested with $10^6$ particles over 100 steps with $\Delta t = 0.01$ ns}
+    \label{fig:time1}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{times1.png}
+    \caption{Runtime per OpenMP thread (up to 256 threads). Tested with $10^6$ particles over 100 steps with $\Delta t = 0.01$ ns}
+    \label{fig:time2}
+\end{minipage}
+
+\end{figure}
+
+Since we are looking at the ParallelTracker we are only concerned about the time integration 1, which corresponds to the Boris Pusher push and time integration 2, which corresponds to the Boris Pusher kick. Up until 64, the speed-up scales nicely, although it remains subpar (with $m<1$). 
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{c|c}
+        Timer & $m$ \\
+        \hline
+        Time integration 1 & $-0.71$\\
+        Time integration 2 & $-0.79$
+    \end{tabular}
+    \label{tab:time_slop1}
+    \caption{Fitted slope of the speed-up up until 64 threads}
+\end{table}
+
+When using more than 64 threads the speed-up diminishes and instead a slow-down is observed as can be seen in \autoref{fig:time2}. 
+
+The reason for this could be the more complicated calculations performed in the Boris Pusher kick compared to the Boris Pusher push. Instead of a simple momentum update, the Boris kick contains substantially more square roots, dot products, and vector calculations, leading to a more complicated routine in general.
+\section{FODO Cell}
+For the FODO cell simulation, we choose 100 cells with a drift length of $2.5$ m and a quadrupole length of $0.5$ m. The focusing parameter is given by $k_n=0.54102 \frac{1}{m^2}$. From theoretical calculations, we get a trace of $\mathrm{Tr}(M) \approx 1.41$ so we can consider the configuration as stable. Additionally, we expect a phase space advance of $\mu \approx 45 \degree$
+
+When plotting the position and momentum of the particle at the midpoint of the first drift section of each FODO lattice, we observe an ellipse, as can be seen in \autoref{fig:opal_circle} and \autoref{fig:opalx_circle}. 
+
+\begin{figure}[H]
+\centering
+
+\begin{minipage}{0.48\linewidth}
+    \includegraphics[width=\linewidth]{OPAL circle.png}
+    \caption{Phase space plot of a single particle from the OPAL simulation sampled at the midpoint of the first drift section in each FODO cell}
+    \label{fig:opal_circle}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\linewidth}
+    \includegraphics[width=\linewidth]{opalx circle.png}
+    \caption{Phase space plot of a single particle from the OPALX simulation sampled at the midpoint of the first drift section in each FODO cell}
+    \label{fig:opalx_circle}
+\end{minipage}
+
+\end{figure}
+
+
+The phase space diagrams from the OPAL simulation seem to fit nicely with the plots from the OPALX simulation. In both plots, we can see that the x- and y-components are clustered at eight distinct spots. This is expected behavior, since the phase space of the particles should advance $45\degree$ after each FODO cell. In addition, the radius of the ellipse does not change over time, which means that the phase space is conserved. 
+
+From the root-mean-square and the normalized emittance statistic, we can calculate the beta function as described in the theory part of the report. The calculated beta function can be seen in \autoref{fig:opal-beta} and \autoref{fig:opalx-beta} from the OPAL and OPALX simulation. 
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{beta-first.png}
+    \caption{Plot of the simulated beta function for the first 10 FODO cells. The top plot shows the calculated $\beta$-function from the OPAL and OPALX simulation and the theoretical $\beta$-function calculated by the initial values, the middle plot shows the relative and absolute error between OPAL and OPALX, and the last plot shows the normalized emittance simulated by OPAL and OPALX}
+    \label{fig:opal-beta}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{beta-last.png}
+    \caption{Plot of the simulated beta function for the first 50 FODO cells. The top plot shows the calculated $\beta$-function from the OPAL and OPALX simulation and the theoretical $\beta$-function calculated by the initial values, the middle plot shows the relative and absolute error between OPAL and OPALX, and the last plot shows the normalized emittance simulated by OPAL and OPALX}
+    
+    \label{fig:opalx-beta}
+\end{figure}
+
+In the beginning of the simulation, the beta function is off by one order of magnitude from the theoretical values. This can be explained due to the initial emittance being close to zero. The emittance tends to jump at random intervals, and when it does, both OPALX and OPAL show the same jump. This is then followed by an unphysical spike in the error between OPALX and OPAL, which is unexpected. Instead, we would expect the emittance to be close to constant. Despite this discrepancy, we can still observe that OPAL and OPALX show strong agreement, with the relative error generally remaining relatively low. 
+
+As the simulation continues, the beta function stabilizes into a periodic oscillation. In particular, its order of magnitude aligns with the theoretical prediction. Furthermore, the OPAL and OPALX simulations remain consistent with each other, displaying nearly identical profiles.
+
+
+
+\chapter{Conclusion}
+In this semester report, we implemented the solenoid and the multipole by patching the Parallel Tracker component. With these additions, OPALX is now capable of running simulations involving these elements on multi-rank systems. The implementation was verified for correctness by comparing simulation results with the predecessor OPAL using multiple tests. Furthermore, we evaluated scaling performance by measuring speed up on varying numbers of OpenMP threads. 
+
+To achieve this, we began by studying the theoretical descriptions of the solenoid and multipole fields, along with a brief explanation of the PIC method. Using this information, changes to the Boris pusher algorithm and compute external field of the Parallel Tracker were applied. These changes enabled us to add the new elements to OPALX as described in the report.
+
+To validate correctness, a Python-based test was written to run the same simulation in OPAL and in OPALX, which could then be compared directly. Speed-up was measured by running OPALX with different amounts of OpenMP threads and measuring the execution time of the Parallel Tracker.
+
+Lastly, a FODO cell configuration was simulated using OPALX and checked with OPAL to test the physical correctness of the multipole implementation. Evaluating the plots resulted in a stable phase space and a beta function which is in the same order of magnitude with the theoretical calculation.
+
+\clearpage
+
+\appendix
+\chapter{Input files}
+To run any kind of simulation, an input file is needed. The content of said input file then control all parameters of the simulation including particle number, position of the elements, amount of time steps ...
+
+The language used in the input files resembles the MAD programming language \cite{mad} and is rather versatile, e.g. one can implement control flows using if-else, define variables which later can be used, using the exposed cmath library, to calculate parameters.
+
+To define a variable that stores a numerical value, the following syntax is needed:
+\begin{center}
+    \code{REAL <name> = <value>;}
+\end{center}
+for example
+\begin{center}
+    \code{REAL a = 1;}
+\end{center}
+More importantly, objects can be defined as the following:
+\begin{center}
+    \code{<name>: <object type> <arg1>=<argv1>, <arg2>=<argv2> ... ;}
+\end{center}
+This can be used to define a Solenoid...
+\begin{center}
+    \code{Sol: Solenoid, L = 0.5, ELEMEDGE=0.0, KS = 1, FMAPFN = "../BF\_550.T7"}
+\end{center}
+where \code{L} defines the length, \code{ELEMEDGE} the x-position along the track, \code{KS} the solenoid strength and \code{FMAPFN} a field map.
+
+For more detailed information on how the input files work, the documentation can be found at \url{https://amas.web.psi.ch/opal/Documentation/2024.1/}. Additionally, an exemplary input file can be found in \autoref{lst:solenoid}
+
+\chapter{Changes}
+Initial comparisons of the OPALX simulations with those of OPAL with the same input file configuration yielded different results. This problem arose because the ParallelTracker was not yet fully implemented. The changes made to the ParallelTracker are listed below:
+\begin{enumerate}
+    \item \code{computeExternalField}: This is the function that calls the function \code{apply} for each particle for all elements. 
+    \item \code{resetFields}: In the PIC method, the fields need to be recalculated each step. This is done by calling apply on each particle and adding the surrounding field to its member variable. Due to this, the fields need to be reset at each step.
+    \item \code{hasFieldSolver}: This function was initially always returned true even if no field solver was attached. Changing this function meant checking if a field solver was available and returning the correct result.
+    \item \code{pushParticles} and \code{kickParticles}: These functions were implemented (erroneously) in the ParallelTracker class, even though a separate BorisPusher class was already implemented. Since the ParallelTracker already initializes a BorisPusher class, I updated both functions to use it.
+\end{enumerate}
+
+After the correction of the ParallelTracker, the implementation of the elements could begin. Since many of the elements have already been copied over from OPAL to OPALX, the solenoid class itself did not need any modification to run on CPU. 
+
+
+Note that multiple other modifications were added to the code base. 
+
+\chapter{Code reproduciables}
+
+\lstset{
+    language=c++, % No specific language for highlighting
+    basicstyle=\ttfamily\small, % Use a typewriter font, small size
+    breaklines=true,            % Allow lines to break
+    frame=single,               % Optional: add a frame
+    showstringspaces=false,     % Don't mark spaces in strings
+    showtabs=false,             % Don't mark tabs
+    captionpos=b,               % Caption at bottom (t for top)
+    escapeinside={(*@}{@*)},    % Allows LaTeX inside comments, if needed
+    xleftmargin=1em,            % Left margin (good for readability)
+    xrightmargin=1em,           % Right margin
+    aboveskip=1em,              % Space above listing
+    belowskip=1em,              % Space below listing
+}
+
+\lstinputlisting[
+    caption={Sample solenoid input file},
+    label={lst:solenoid}
+]{Solenoid.in}
+
+\lstinputlisting[
+    caption={Opal Solenoid input file},
+    label={lst:ref_opal}
+]{ref solenoid.in}
+
+\lstinputlisting[
+    caption={OPALX Solenoid input file generated by Python script},
+    label={lst:ref_opalx}
+]{opalx_solenoid.in}
+
+\lstinputlisting[
+    caption={Input file for the speedup tests},
+    label={lst:time_templat}
+]{timetemplate.in}
+
+% way to long!
+%\lstinputlisting[
+%    caption={Input file used for the FODO cell simulation},
+%    label={lst:fodo.in}
+%]{fodo.in}
+
+\lstinputlisting[
+    caption={OPAL and Python versions used for comparing with OPALX.},
+    label={lst:opal_test}
+]{OpalTest.txt}
+\lstinputlisting[
+    caption={OPALX modules used to compile on CPU and GPU},
+    label={lst:opalx_test}
+]{OPALX.txt}
+
+\bibliography{report}
+
+\end{document}

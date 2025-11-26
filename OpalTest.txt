@@ -1,0 +1,4 @@
+module use Spack unstable
+module load gcc/12.3 cray-mpich/8.1.28-jqv6 opal/2024.1.0-mhg3
+###
+module load Python/3.9.10
